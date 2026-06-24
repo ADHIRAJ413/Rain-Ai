@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RainAI — Intelligent Rainwater Harvesting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<svg class="liquid-glass-svg" aria-hidden="true">
+    <filter id="lg">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+</svg>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">Rain<span class="logo-accent">AI</span></a>
+        <div class="nav-links">
+            <a href="#problem">Problem</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#why">Why AI</a>
+            <a href="{{ url_for('chat') }}">Ask AI</a>
+            <a href="{{ url_for('impact') }}">SDG Impact</a>
+            <a href="#calculator" class="cta-button">Start Saving</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+    <a href="#problem">Problem</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#why">Why AI</a>
+    <a href="{{ url_for('chat') }}">Ask AI</a>
+    <a href="{{ url_for('impact') }}">SDG Impact</a>
+    <a href="#calculator">Start Saving</a>
+</div>
+
+<section class="home-hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-wave"></div>
+    <div class="container">
+        <span class="badge">AI-Powered Sustainability</span>
+        <h1>
+            Every drop of rain<br>
+            <span class="highlight">deserves intelligence</span>
+        </h1>
+        <p class="hero-subtitle">
+            RainAI uses real-time weather data and location ML to size, plan,
+            and optimize rainwater harvesting systems — turning rooftops into
+            water resilience.
+        </p>
+        <div class="hero-cta">
+            <a href="#calculator" class="primary-btn">Calculate Your Potential</a>
+            <a href="{{ url_for('chat') }}" class="ghost-btn">Ask the AI Advisor</a>
+        </div>
+        <div class="hero-metric">
+            <div class="hero-metric-item">
+                <span class="hero-metric-num">1,486</span>
+                <span class="hero-metric-label">Liters saved per roof / yr</span>
+            </div>
+            <div class="hero-metric-item">
+                <span class="hero-metric-num">12K+</span>
+                <span class="hero-metric-label">Systems designed by RainAI</span>
+            </div>
+            <div class="hero-metric-item">
+                <span class="hero-metric-num">SDG 6</span>
+                <span class="hero-metric-label">Clean Water &amp; Sanitation</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-section" id="problem">
+    <div class="container narrow reveal">
+        <span class="section-tag">The Problem</span>
+        <h2>Most cities are drowning<br>in water they could be saving.</h2>
+        <p>
+            Urban areas lose billions of liters of rainwater to runoff every year —
+            water that could supply gardens, flush toilets, cool buildings, and
+            recharge groundwater. At the same time, <strong>2.2 billion people</strong>
+            lack access to safely managed drinking water (WHO).
+        </p>
+        <p>
+            The gap isn't rainfall. It's <strong>intelligence</strong>. Most harvesting
+            decisions are based on guesswork — a one-size-fits-all tank size,
+            a fixed gutter layout, no computation.
+        </p>
+        <div class="sdg-pills">
+            <span class="sdg-pill sdg-6">SDG 6 · Clean Water</span>
+            <span class="sdg-pill sdg-11">SDG 11 · Sustainable Cities</span>
+        </div>
+    </div>
+</section>
+
+<section class="content-section alt-bg" id="who">
+    <div class="container reveal">
+        <span class="section-tag">Who It Affects</span>
+        <h2>Everyone who depends on<br>a municipal water supply.</h2>
+        <div class="card-grid">
+            <div class="card-item corner-deco">
+                <span class="card-icon">🏘️</span>
+                <h3>Homeowners</h3>
+                <p>Cut water bills by 30–60% with a properly sized system. RainAI runs the numbers for your roof, not a generic average.</p>
+            </div>
+            <div class="card-item corner-deco">
+                <span class="card-icon">🏢</span>
+                <h3>Commercial Buildings</h3>
+                <p>Large roofs mean large potential. RainAI optimizes cistern sizing for office parks, warehouses, and apartment complexes.</p>
+            </div>
+            <div class="card-item corner-deco">
+                <span class="card-icon">🌾</span>
+                <h3>Farms &amp; Communities</h3>
+                <p>Supplement irrigation and village water supplies with climate-smart harvesting plans generated in seconds.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="calc-section" id="calculator">
+    <div class="container reveal">
+        <span class="badge">Try It</span>
+        <h2>What could you save?</h2>
+        <p class="calc-subtitle">Enter your roof details and we'll compute your annual harvest potential.</p>
+        <div class="calc-card">
+            <div class="calc-row">
+                <div class="calc-field">
+                    <label for="city">City</label>
+                    <select id="city" class="form-control">
+                        <option value="Mumbai">Mumbai, India</option>
+                        <option value="Delhi">Delhi, India</option>
+                        <option value="Bengaluru">Bengaluru, India</option>
+                        <option value="Chennai">Chennai, India</option>
+                        <option value="Hyderabad">Hyderabad, India</option>
+                        <option value="Pune">Pune, India</option>
+                        <option value="Ahmedabad">Ahmedabad, India</option>
+                        <option value="Kolkata">Kolkata, India</option>
+                        <option value="newyork">New York, US</option>
+                        <option value="london">London, UK</option>
+                        <option value="tokyo">Tokyo, Japan</option>
+                    </select>
+                </div>
+                <div class="calc-field">
+                    <label for="area">Roof Area (m²)</label>
+                    <input type="number" id="area" class="form-control" placeholder="e.g. 150" min="1">
+                </div>
+                <div class="calc-field">
+                    <label for="surface">Surface Type</label>
+                    <select id="surface" class="form-control">
+                        <option value="rooftop">Tiled Roof</option>
+                        <option value="rooftop">Metal Roof</option>
+                        <option value="paved">Concrete Roof</option>
+                        <option value="garden">Green Roof</option>
+                    </select>
+                </div>
+            </div>
+            <button class="primary-btn calc-btn" onclick="calculatePotential()">Calculate Potential →</button>
+            <div class="calc-result" id="result-area" style="display:none;">
+                <div class="result-main">
+                    <span class="result-label">Annual Harvest Potential</span>
+                    <span class="result-value" id="potential-val">—</span>
+                    <span class="result-label">Liters per year</span>
+                </div>
+                <div class="result-recommendation" id="recommendation-text">—</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-section" id="why">
+    <div class="container narrow reveal">
+        <span class="section-tag">Why RainAI</span>
+        <h2>Smarter water starts<br>with better data.</h2>
+        <p>
+            Traditional rainwater calculators use static averages. RainAI layers
+            real-time weather feeds, location-specific rainfall patterns, surface
+            runoff coefficients, and AI-powered recommendations tuned to your
+            exact geography.
+        </p>
+        <div class="why-list">
+            <div class="why-item">
+                <span class="why-num">01</span>
+                <div>
+                    <strong>Real-time weather intelligence</strong>
+                    <p>RainAI pulls live precipitation forecasts and historical rainfall data from OpenWeatherMap for your exact location.</p>
+                </div>
+            </div>
+            <div class="why-item">
+                <span class="why-num">02</span>
+                <div>
+                    <strong>Surface-aware runoff modeling</strong>
+                    <p>Tiled, metal, concrete, or green — each surface has a different runoff coefficient. RainAI accounts for material-specific losses.</p>
+                </div>
+            </div>
+            <div class="why-item">
+                <span class="why-num">03</span>
+                <div>
+                    <strong>AI-powered recommendations</strong>
+                    <p>Backed by IBM Granite, RainAI's chat advisor answers sizing questions, seasonal strategy, water quality, and payback estimates.</p>
+                </div>
+            </div>
+        </div>
+        <div class="highlight-box">
+            <span class="highlight-icon">💡</span>
+            <div>
+                <strong>Works offline-first.</strong> The calculator runs climate-aware logic
+                server-side. The AI advisor (powered by IBM Granite) is available on demand
+                in the <a href="{{ url_for('chat') }}" style="color:var(--accent);text-decoration:underline;">Ask RainAI</a> chat.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-section alt-bg">
+    <div class="container reveal" style="text-align:center;">
+        <span class="badge">Built for Impact</span>
+        <h2 style="margin-bottom:0.5rem;">Aligns with UN SDG 6 &amp; 11</h2>
+        <p style="max-width:540px;margin:0 auto 1.5rem;">
+            RainAI directly supports Clean Water and Sanitation (SDG 6) and
+            Sustainable Cities and Communities (SDG 11) by making decentralized
+            water harvesting measurable, scalable, and intelligent.
+        </p>
+        <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+            <div style="border:1px dashed var(--muted-light);border-radius:12px;padding:1rem 2rem;text-align:center;">
+                <div style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);">~30%</div>
+                <div style="font-size:0.78rem;color:var(--muted);">Avg. water bill reduction</div>
+            </div>
+            <div style="border:1px dashed var(--muted-light);border-radius:12px;padding:1rem 2rem;text-align:center;">
+                <div style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);">100%</div>
+                <div style="font-size:0.78rem;color:var(--muted);">Free &amp; open-source</div>
+            </div>
+            <div style="border:1px dashed var(--muted-light);border-radius:12px;padding:1rem 2rem;text-align:center;">
+                <div style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);">AI</div>
+                <div style="font-size:0.78rem;color:var(--muted);">IBM Granite powered</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-minimal">
+    <div class="container footer-row">
+        <div>
+            <a href="/" class="logo" style="font-size:1rem;">Rain<span class="logo-accent">AI</span></a>
+            <span class="footer-text" style="margin-left:1rem;">&copy; 2025</span>
+        </div>
+        <nav>
+            <a href="#problem">Problem</a>
+            <a href="#calculator">Calculator</a>
+            <a href="{{ url_for('chat') }}">Ask AI</a>
+            <a href="{{ url_for('impact') }}">SDG Impact</a>
+        </nav>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

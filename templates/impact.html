@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Impact | RainAI</title>
+    <meta name="description" content="How RainAI is solving India's urban water crisis through AI and rainwater harvesting.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">Rain<span class="logo-accent">AI</span></a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/chat">AI Advisor</a>
+                <a href="/impact" class="cta-button">Our Impact</a>
+            </div>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="content-section" style="padding-top: 7rem;">
+            <div class="container narrow">
+                <span class="section-tag">Our Impact</span>
+                <h1 style="font-family:Outfit,sans-serif; font-size:clamp(2.2rem,5vw,3.5rem); font-weight:800; margin-bottom:1rem;">Every Drop Counts.</h1>
+                <p class="hero-subtitle" style="max-width:560px;">Here is the real-world difference rainwater harvesting — guided by AI — can make for Indian cities, communities, and the planet.</p>
+            </div>
+        </section>
+
+        <!-- Key Numbers -->
+        <section class="content-section alt-bg">
+            <div class="container">
+                <div class="stats-row">
+                    <div class="stat-big">
+                        <span class="stat-num-big">50M+</span>
+                        <span class="stat-desc">Litres saved per monsoon across 100 societies in Chennai alone</span>
+                    </div>
+                    <div class="stat-big">
+                        <span class="stat-num-big">2 months</span>
+                        <span class="stat-desc">Zero tanker dependency possible for a single housing society per season</span>
+                    </div>
+                    <div class="stat-big">
+                        <span class="stat-num-big">₹1–2L</span>
+                        <span class="stat-desc">Annual savings for medium housing societies through reduced tanker costs</span>
+                    </div>
+                    <div class="stat-big">
+                        <span class="stat-num-big">5–10%</span>
+                        <span class="stat-desc">Property tax rebate in cities with RWH mandates (e.g. Chennai, Bangalore)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SDG Cards -->
+        <section class="content-section">
+            <div class="container narrow">
+                <span class="section-tag">Global Goals</span>
+                <h2>Aligned with the UN Sustainable Development Goals</h2>
+                <div class="sdg-cards">
+                    <div class="sdg-card">
+                        <div class="sdg-num sdg-6-color">06</div>
+                        <div>
+                            <h3>Clean Water & Sanitation</h3>
+                            <p>By capturing monsoon rainfall locally, communities reduce groundwater stress, lower contamination risk, and improve water access for all.</p>
+                        </div>
+                    </div>
+                    <div class="sdg-card">
+                        <div class="sdg-num sdg-11-color">11</div>
+                        <div>
+                            <h3>Sustainable Cities & Communities</h3>
+                            <p>Reducing urban runoff cuts flood risk by up to 50%. Distributed harvesting makes cities climate-resilient and self-sufficient during monsoon stress periods.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story -->
+        <section class="content-section alt-bg">
+            <div class="container narrow">
+                <span class="section-tag">The Real Story</span>
+                <h2>Why India can't afford to wait.</h2>
+                <p>In 2019, Chennai reservoirs ran completely dry. In 2024, Bangalore declared a water emergency. These aren't anomalies — they are previews of a future without action.</p>
+                <p style="margin-top:1rem;">India receives 600–2,000mm of rainfall annually depending on the region. Most of it drains away. With the right tools, this water can be captured, stored, and used — reducing tanker dependence, lowering groundwater extraction, and building city-wide resilience.</p>
+                <div class="cta-inline" style="margin-top:2.5rem;">
+                    <a href="/chat" class="primary-btn">Ask the AI Advisor →</a>
+                    <a href="/" class="ghost-btn">Calculate Your Potential →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-minimal">
+        <div class="container">
+            <div class="footer-row">
+                <span class="logo">Rain<span class="logo-accent">AI</span></span>
+                <nav><a href="/">Home</a><a href="/chat">AI Advisor</a></nav>
+                <span class="footer-text">1M1B × IBM SkillsBuild × AICTE</span>
+            </div>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# === API KEYS & SECRETS ===
+.env
+*.env
+.env.local
+.env.production
+.env.example
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+venv/
+env/
+.venv/
+
+# === FAISS / Vector Store ===
+rag/faiss_index/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === OS ===
+.DS_Store
+Thumbs.db
